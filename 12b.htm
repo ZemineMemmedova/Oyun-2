@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Document</title>
+        <style>
+            h1 { text-align: center; color: #aaa}
+            table { border-collapse: collapse; margin: auto }
+            td {  width: 100px; height: 100px; border: 1px solid #333;  
+                font: 2em Arial; color: orange; text-align: center; padding: 7px 10px }
+        </style>
+    </head>
+    <body>
+        <h1 id="h1">10</h1>
+        <table id="cedvel"></table>
+
+        <script>
+            const cedvel = document.getElementById('cedvel')
+            const h1 = document.getElementById('h1')
+            let kod = ''
+            let arr = []
+            let sira = 1
+            let saygac = 10
+            let timer = setInterval(saat, 1000)
+
+            for (let i = 1; i <= 16; i++) {
+                arr.push(i)
+            }
+
+            for (let i = 1; i <= 4; i++) {
+                kod += '<tr>'
+                for (let j = 1; j <= 4; j++) {
+                    let ind = Math.floor(Math.random() * arr.length)
+                    kod += `<td onclick="sondur(this)">${arr[ind]}</td>`
+                    arr.splice(ind, 1)
+                }
+                kod += '</tr>'    
+            }
+
+            cedvel.innerHTML = kod
+
+            function oyunSonu(mesaj) {
+                clearInterval(timer)
+                sira = 0
+                h1.innerHTML = mesaj
+            }
+
+            function saat() {
+                saygac--
+                h1.innerHTML = saygac
+                if (saygac == 0) oyunSonu('Vaxt bitdi. Uduzdun!')
+            }
+
+            function sondur(xana) {
+                if ( xana.innerHTML == sira) {
+                    xana.style.background = '#efefef'
+                    xana.style.color = '#ccc'
+                    sira++
+                    if(sira > 16) oyunSonu('Təbrik edirik. Uddun!')
+                }
+            }
+        </script>
+    </body>
+</html>
